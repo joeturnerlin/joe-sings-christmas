@@ -185,7 +185,7 @@ function load(i,play){
   rows.forEach((r,j)=>{r.classList.toggle('now',j==cur);r.firstChild.toggleAttribute('aria-current',j==cur)});
   if(au.getAttribute('src')!==k.src){pending=k.from;au.src=k.src}else seekTo(k.from);
   if(play)go();
-  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:k.t,artist:'Joe Turner Lin',album:'Joe Sings Christmas, Volume 2',artwork:[{src:new URL('img/icon.jpg',location).href,sizes:'512x512',type:'image/jpeg'}]});
+  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:k.t,artist:'Joe Turner Lin',album:'Joe Sings Christmas, Volume 2',artwork:[{src:new URL('img/icon.jpg',document.baseURI).href,sizes:'512x512',type:'image/jpeg'}]});
   draw();
 }
 function go(){ au.play().catch(e=>{ if(e.name!='AbortError')$('oops').textContent='That song didn’t start. Tap play to try again.' }) }
