@@ -106,7 +106,8 @@ li.now :focus-visible{outline-color:var(--deep)}
  .act{flex:1 1 100%;justify-content:center}
  .keys #prev,.bulb:nth-of-type(even){display:none}
 }
-@media(prefers-reduced-motion:reduce){.disc img{animation:none}.disc,.bulb{transition:none}}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.disc img{animation:none}.disc,.bulb{transition:none}}
 </style>
 </head>
 <body>
@@ -152,6 +153,7 @@ li.now :focus-visible{outline-color:var(--deep)}
   <p class="time" id="time"></p>
   <p class="oops" id="oops" role="alert"></p>
 </div>
+<canvas id="snow" aria-hidden="true"></canvas>
 <audio id="au" preload="metadata"></audio>
 <script>
 {
@@ -196,6 +198,23 @@ au.addEventListener('ended',advance);
 au.addEventListener('error',()=>{ $('oops').textContent='That song didn’t load. Check your connection and tap it again.'; au.removeAttribute('src') });
 function state(){ const on=!au.paused; $('album').classList.toggle('on',on); $('pp').setAttribute('aria-label',on?'Pause':'Play'); $('ppi').setAttribute('d',on?'M4 2h6v20H4zM14 2h6v20h-6z':'M5 1l18 11L5 23z') }
 ['play','pause','emptied'].forEach(e=>au.addEventListener(e,state));
+
+// Snow falls while a song plays. After a pause the flakes in the air finish falling.
+const sn=$('snow'), sc=sn.getContext('2d'), still=matchMedia('(prefers-reduced-motion:reduce)');
+let flakes=[], W=0, H=0, last=0, due=0, falling=false;
+function size(){ const r=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; sn.width=W*r; sn.height=H*r; sc.setTransform(r,0,0,r,0,0) }
+const puff=document.createElement('canvas'); puff.width=puff.height=32;
+{ const c=puff.getContext('2d'), g=c.createRadialGradient(16,16,0,16,16,16); g.addColorStop(0,'#fff'); g.addColorStop(.45,'#ffffffe0'); g.addColorStop(1,'#fff0'); c.fillStyle=g; c.fillRect(0,0,32,32) }
+function fall(t){
+  const dt=Math.min((t-last)/1000,.05), wind=12*Math.sin(t/7000); last=t;
+  if(!au.paused&&!still.matches) for(due+=dt*Math.min(W,1600)/26;due>1;due--){ const z=Math.random()**2; flakes.push({x:Math.random()*(W+80)-40,y:-12,r:1.6+z*4.4,v:38+z*62,a:.45+z*.5,s:Math.random()*6.3,w:8+Math.random()*16}) }
+  sc.clearRect(0,0,W,H);
+  flakes=flakes.filter(f=>f.y<H+12);
+  for(const f of flakes){ f.y+=f.v*dt; f.x+=(wind*f.v/60+Math.cos(t/1100+f.s)*f.w)*dt; sc.globalAlpha=f.a; sc.drawImage(puff,f.x-f.r,f.y-f.r,f.r*2,f.r*2) }
+  falling=flakes.length>0||(!au.paused&&!still.matches); if(falling)requestAnimationFrame(fall);
+}
+size(); addEventListener('resize',size);
+au.addEventListener('play',()=>{ if(!falling&&!still.matches){falling=true;last=performance.now();requestAnimationFrame(fall)} });
 $('songs').addEventListener('click',e=>{ const b=e.target.closest('.song'); if(!b)return; +b.dataset.i==cur&&au.currentTime>0&&au.src?toggle():load(+b.dataset.i,true) });
 $('all').onclick=()=>load(0,true); $('pp').onclick=()=>au.getAttribute('src')?toggle():load(cur,true); $('next').onclick=()=>load(cur+1,!au.paused); $('prev').onclick=back;
 $('seek').addEventListener('input',e=>seekTo(T[cur].from+Math.min(e.target.value/1000*len(),len()-.3)));
