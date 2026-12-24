@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joe Sings Christmas, Volume 2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Eleven songs and a hidden one. Play it here or download the mp3s.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="Joe Sings Christmas, Volume 2">
+<meta property="og:description" content="Eleven songs and a hidden one. Play it here or download the mp3s.">
+<meta property="og:url" content="https://joeturnerlin.github.io/joe-sings-christmas/">
+<meta property="og:image" content="https://joeturnerlin.github.io/joe-sings-christmas/img/front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.jpg">
+<link rel="apple-touch-icon" href="img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap">
+<style>
+:root{color-scheme:dark;--night:#0b0d12;--red:#c41e3d;--deep:#a81632;--white:#fff;--grey:#aeb6c4}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:var(--night)}
+body{background:var(--night);color:var(--white);font:500 18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;cursor:pointer;text-align:left;padding:0}
+svg{display:block;fill:currentColor}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* the album: sleeve on the left, red booklet on the right */
+.album{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:calc(100svh - 110px)}
+.sleeve{position:sticky;top:0;align-self:start;height:calc(100svh - 110px);min-height:420px;display:grid;place-items:center;padding:32px 40px;overflow:clip}
+.case{position:relative;width:min(100%,calc((100svh - 190px)*1.3));aspect-ratio:1.3}
+.case img{position:absolute;top:0;left:0;height:100%;aspect-ratio:1;display:block}
+.cover{border-radius:3px;box-shadow:0 24px 60px #000a,0 2px 0 #ffffff26 inset}
+.disc{transform:translateX(6%);transition:transform .9s cubic-bezier(.2,.8,.2,1);height:100%;position:absolute;left:0;top:0;aspect-ratio:1}
+.disc img{inset:2%;height:96%;animation:spin 5s linear infinite paused;filter:none}
+.on .disc{transform:translateX(30%)}
+.on .disc img{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.list{background:var(--red);padding:clamp(28px,4vw,56px) clamp(16px,4vw,56px)}
+h1{font-size:clamp(34px,4.1vw,58px);line-height:.98;font-weight:900;font-stretch:125%;letter-spacing:-.01em}
+h1 i{font-weight:800}
+.by{margin-top:14px;font-size:20px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 24px}
+.act{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 24px;font-weight:800;font-stretch:112%;text-decoration:none;border-radius:3px}
+.play{background:#fff;color:var(--deep)}
+.zip{background:var(--deep)}
+.play:hover{background:#ffe9ed}.zip:hover{background:#8d0f28}
+ol{list-style:none;padding:0;margin-inline:-12px}
+li{display:flex;align-items:center;border-radius:3px}
+li:hover{background:var(--deep)}
+.song{flex:1;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:baseline;min-height:50px;padding:10px 4px 10px 12px;font-size:20px;line-height:1.3;font-weight:700;font-stretch:100%}
+.song b{font-weight:900;font-stretch:125%;text-align:right}
+.song span:last-child{font-weight:500;font-size:18px;font-variant-numeric:tabular-nums}
+.get{width:50px;height:50px;display:grid;place-items:center;flex:none;border-radius:3px}
+.get:hover{background:#0003}
+li.now{background:#fff;color:var(--deep)}
+li.now .song{font-style:italic;font-weight:800}
+li.now :focus-visible{outline-color:var(--deep)}
+.hid{padding-left:0}
+
+/* inside the booklet */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--night);padding-top:6px}
+.book>div{background:var(--red);padding:clamp(28px,4.5vw,64px) clamp(16px,4.5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.book img{width:100%;height:100%;object-fit:cover;aspect-ratio:1.15;display:block}
+.book p{max-width:32em;font-size:clamp(19px,1.6vw,23px)}
+.night{font-size:clamp(28px,3.4vw,46px)!important;line-height:1.08!important;font-weight:900;font-stretch:125%}
+
+/* player: the progress bar is a string of tree lights */
+.bar{position:fixed;inset:auto 0 0;z-index:5;background:#0b0d12;border-top:1px solid #ffffff24;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:auto minmax(180px,300px) minmax(0,1fr) auto;gap:20px;align-items:center;min-height:110px}
+.keys{display:flex;align-items:center;gap:4px}
+.keys button{width:50px;height:50px;display:grid;place-items:center;border-radius:50%}
+.keys button:hover{background:#ffffff1c}
+.keys #pp{width:62px;height:62px;background:var(--red)}
+.keys #pp:hover{background:#dc2c4d}
+.what{font-weight:800;font-stretch:108%;line-height:1.25}
+.what small{display:block;font-size:18px;font-weight:500;font-stretch:100%;color:var(--grey)}
+.time{font-variant-numeric:tabular-nums;color:var(--grey);white-space:nowrap}
+.lights{position:relative;height:56px;border-radius:6px}
+.lights:focus-within:has(:focus-visible){outline:3px solid #fff}
+.lights svg{width:100%;height:100%;overflow:visible}
+.lights path{fill:none;stroke:#4d5a52;stroke-width:2;vector-effect:non-scaling-stroke}
+.bulb{position:absolute;width:12px;height:18px;margin:-1px 0 0 -6px;border-radius:50% 50% 50% 50%/36% 36% 64% 64%;background:var(--c);opacity:.24;transition:opacity .4s}
+.bulb.lit{opacity:1;box-shadow:0 0 14px 2px var(--c)}
+.lights input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.oops{grid-column:1/-1;color:#ffb9c5}
+.oops:empty{display:none}
+
+@media(max-width:900px){
+ .album{display:block}
+ .sleeve{position:relative;height:auto;min-height:0;padding:20px 16px 26px}
+ .case{width:min(100%,560px)}
+ .bar{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;min-height:0}
+ .what{grid-area:1/1}.keys{grid-area:1/2}.keys button{width:46px}.keys #pp{width:56px;height:56px}
+ .lights{grid-area:2/1;height:46px}.time{grid-area:2/2;text-align:right}
+ .oops{grid-row:3}
+}
+@media(max-width:620px){
+ .book{grid-template-columns:1fr}
+ .book>div:last-child{order:3}
+ .song{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;font-size:19px}
+ .act{flex:1 1 100%;justify-content:center}
+ .keys #prev,.bulb:nth-of-type(even){display:none}
+}
+@media(prefers-reduced-motion:reduce){.disc img{animation:none}.disc,.bulb{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="album" id="album">
+  <div class="sleeve"><div class="case">
+    <div class="disc"><img src="img/disc.webp" alt="The disc, printed JSC squared"></div>
+    <img class="cover" src="img/front.jpg" alt="Album cover: Joe in sunglasses carrying a guitar case past a lit Christmas tree at night">
+  </div></div>
+  <div class="list">
+    <h1>Joe <i>Sings</i><br>Christmas</h1>
+    <p class="by">Volume 2, by Joe Turner Lin</p>
+    <div class="acts">
+      <button class="act play" id="all"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0l19 11L1 22z"/></svg>Play the album</button>
+      <a class="act zip" href="music/Joe%20Sings%20Christmas%2C%20Volume%202.zip" download><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M8 0h4v9h5l-7 8-7-8h5zM0 19h20v3H0z"/></svg>Download all, 63 MB</a>
+    </div>
+    <ol id="songs"></ol>
+  </div>
+</section>
+<section class="book" aria-label="Album credits">
+  <div>
+    <p>“Zuzu’s Petals” has lyrics and music by Joe Turner Lin.</p>
+    <p>“Zuzu’s Petals” and “Silver Bells” have additional guitar and guitar effects by Jody Elff.</p>
+    <p>“The Christmas Song,” “Let It Snow,” “Zuzu’s Petals” and “Winter Wonderland” are digitally re-mastered from Joe Sings Christmas, Volume 1.</p>
+  </div>
+  <img src="img/guitar.jpg" alt="Joe bent over an acoustic guitar, hair covering his face" loading="lazy">
+  <img src="img/studio.jpg" alt="Joe in profile at the studio, reaching for the desk" loading="lazy">
+  <div>
+    <p>All vocals and guitar arrangements by Joe Turner Lin. All guitars and vocals by Joe Turner Lin, except where indicated. Bass tracks, percussion, horn and keyboard sequencing and composing by Jody Elff.</p>
+    <p>Produced by Joe Turner Lin and Jody Elff. Recorded and mixed by Jody Elff at Afterglow NYC. Album art direction by Martin Edwards. Duplication at Lofish Productions. Photos by Toby Bochan and Jody Elff. Original album concept by Jeremy Olshan.</p>
+    <p class="night">Happy Holidays and to all a good night!</p>
+  </div>
+</section>
+</main>
+<div class="bar" role="region" aria-label="Player">
+  <div class="keys">
+    <button id="prev" aria-label="Previous song"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M0 0h4v20H0zM22 0v20L5 10z"/></svg></button>
+    <button id="pp" aria-label="Play"><svg width="24" height="24" viewBox="0 0 24 24"><path id="ppi" d="M5 1l18 11L5 23z"/></svg></button>
+    <button id="next" aria-label="Next song"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M18 0h4v20h-4zM0 0l17 10L0 20z"/></svg></button>
+  </div>
+  <p class="what" aria-live="polite"><span id="name"></span><small id="sub"></small></p>
+  <div class="lights" id="lights"><svg viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path id="wire"/></svg><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song"></div>
+  <p class="time" id="time"></p>
+  <p class="oops" id="oops" role="alert"></p>
+</div>
+<audio id="au" preload="metadata"></audio>
+<script>
+{
+const $=i=>document.getElementById(i), au=$('au');
+// Track 11 is one file: Dreidel, a minute of silence, then the hidden song. from/to split it for playing.
+const T=[['Have Yourself A Merry Little Christmas',334],['Here Comes Santa Claus',203],['Holly Jolly Christmas',124],['Do You Hear What I Hear?',257],['The Christmas Song',111],['Let It Snow',62],["Zuzu's Petals",139],['Winter Wonderland',140],['Mr. Grinch',166],['Silver Bells',219],['Dreidel, Dreidel, Dreidel',27,0,27.4],['Frosty the Snowman',103,87.6,191.2]]
+ .map(([t,d,from=0,to],i)=>{const n=Math.min(i+1,11);return{t:t.replace("'",'’'),d,from,to,n,hidden:i==11,src:'music/'+encodeURIComponent(String(n).padStart(2,'0')+' '+(i==11?'Dreidel, Dreidel, Dreidel':t).replace('?','')+'.mp3')}});
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+$('songs').innerHTML=T.map((k,i)=>`<li><button class="song" data-i="${i}"><b>${k.hidden?'':k.n}</b><span>${k.t}${k.hidden?' (hidden track)':''}</span><span>${fmt(k.d)}</span></button>${k.hidden?'<span class="get"></span>':`<a class="get" href="${k.src}" download aria-label="Download ${k.t}"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M8 0h4v9h5l-7 8-7-8h5zM0 19h20v3H0z"/></svg></a>`}</li>`).join('');
+const rows=[...document.querySelectorAll('li')];
+
+const N=24,cols=['#ffd36b','#ff5a4f','#58d68d','#6fb4ff','#ffffff'];
+const sag=x=>16+14*Math.abs(Math.sin(x*Math.PI*4)); // four swags of wire
+$('wire').setAttribute('d','M'+Array.from({length:101},(_,x)=>x+' '+sag(x/100).toFixed(1)).join('L'));
+const bulbs=Array.from({length:N},(_,i)=>{const b=document.createElement('i'),x=(i+.5)/N;b.className='bulb';b.style.cssText=`left:${x*100}%;top:${sag(x)/56*100}%;--c:${cols[i%5]}`;$('lights').insertBefore(b,$('seek'));return b});
+
+let cur=0, pending=null;
+const end=()=>T[cur].to||au.duration||T[cur].d, len=()=>end()-T[cur].from;
+function draw(){
+  const s=Math.max(0,Math.min(len(),(pending??au.currentTime)-T[cur].from)), p=s/len();
+  bulbs.forEach((b,i)=>b.classList.toggle('lit',(i+.5)/N<=p));
+  $('seek').value=p*1000; $('seek').setAttribute('aria-valuetext',fmt(s)+' of '+fmt(len()));
+  $('time').textContent=fmt(s)+' / '+fmt(len());
+}
+function seekTo(t){ if(au.readyState>0){pending=null;au.currentTime=t}else pending=t; draw() }
+function load(i,play){
+  cur=(i+T.length)%T.length; const k=T[cur];
+  $('oops').textContent=''; $('name').textContent=k.t; $('sub').textContent=k.hidden?'Hidden track':'Track '+k.n+' of 11';
+  rows.forEach((r,j)=>{r.classList.toggle('now',j==cur);r.firstChild.toggleAttribute('aria-current',j==cur)});
+  if(au.getAttribute('src')!==k.src){pending=k.from;au.src=k.src}else seekTo(k.from);
+  if(play)go();
+  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:k.t,artist:'Joe Turner Lin',album:'Joe Sings Christmas, Volume 2',artwork:[{src:new URL('img/icon.jpg',location).href,sizes:'512x512',type:'image/jpeg'}]});
+  draw();
+}
+function go(){ au.play().catch(e=>{ if(e.name!='AbortError')$('oops').textContent='That song didn’t start. Tap play to try again.' }) }
+function toggle(){ au.paused?go():au.pause() }
+function advance(){ if(cur<T.length-1)load(cur+1,true); else{au.pause();load(0,false)} }
+function back(){ au.currentTime-T[cur].from>3?seekTo(T[cur].from):load(cur-1,!au.paused) }
+au.addEventListener('loadedmetadata',()=>{ if(pending!=null){const p=pending;pending=null;if(p)au.currentTime=p} draw() });
+au.addEventListener('timeupdate',()=>{ const k=T[cur]; if(k.to&&!au.paused&&au.currentTime>=k.to)advance(); else draw() });
+au.addEventListener('ended',advance);
+au.addEventListener('error',()=>{ $('oops').textContent='That song didn’t load. Check your connection and tap it again.'; au.removeAttribute('src') });
+function state(){ const on=!au.paused; $('album').classList.toggle('on',on); $('pp').setAttribute('aria-label',on?'Pause':'Play'); $('ppi').setAttribute('d',on?'M4 2h6v20H4zM14 2h6v20h-6z':'M5 1l18 11L5 23z') }
+['play','pause','emptied'].forEach(e=>au.addEventListener(e,state));
+$('songs').addEventListener('click',e=>{ const b=e.target.closest('.song'); if(!b)return; +b.dataset.i==cur&&au.currentTime>0&&au.src?toggle():load(+b.dataset.i,true) });
+$('all').onclick=()=>load(0,true); $('pp').onclick=()=>au.getAttribute('src')?toggle():load(cur,true); $('next').onclick=()=>load(cur+1,!au.paused); $('prev').onclick=back;
+$('seek').addEventListener('input',e=>seekTo(T[cur].from+Math.min(e.target.value/1000*len(),len()-.3)));
+if('mediaSession' in navigator)for(const [a,f] of [['play',go],['pause',()=>au.pause()],['nexttrack',()=>load(cur+1,true)],['previoustrack',back]])navigator.mediaSession.setActionHandler(a,f);
+load(0,false);
+}
+</script>
+</body>
+</html>
